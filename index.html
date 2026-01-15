@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trafico. Car List</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Rubik:wght@300;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+
+<body>
+    <div class="container">
+    </div>
+
+    <main>
+        <section class="car-list-section">
+            <h1 class="car-list-title">CAR LIST</h1>
+
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Search by car name or number">
+            </div>
+
+            <div class="filter-sort-container">
+                <div class="sort-dropdown">
+                    <label for="sortSelect">Sort by:</label>
+                    <select id="sortSelect">
+                        <option value="">-- No sorting --</option>
+                        <option value="car-asc">Car Name (A-Z)</option>
+                        <option value="car-desc">Car Name (Z-A)</option>
+                        <option value="capacity-asc">Capacity (Low to High)</option>
+                        <option value="capacity-desc">Capacity (High to Low)</option>
+                        <option value="year-asc">Year (Old to New)</option>
+                        <option value="year-desc">Year (New to Old)</option>
+                        <option value="number-asc">Number (A-Z)</option>
+                        <option value="number-desc">Number (Z-A)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="buttons-container">
+                <button id="addCarBtn">Add New Car</button>
+                <button id="editSelectedBtn">Edit Selected</button>
+                <button id="deleteSelectedBtn">Delete Selected</button>
+            </div>
+
+            <table id="carTable">
+                <thead>
+                    <tr>
+                        <th>Choice</th>
+                        <th>Car Name</th>
+                        <th>Capacity (kg)</th>
+                        <th>Year</th>
+                        <th>Number</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+
+            <div class="total-capacity">
+                Total Capacity: <span id="totalCapacity">0</span> kg
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="index.js"></script>
+
+</body>
+
+</html>

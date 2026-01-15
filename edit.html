@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Car - Trafico</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Rubik:wght@300;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+
+<body>
+    <main>
+        <section class="form-section">
+            <div class="form-container">
+                <a href="index.html" class="back-link">Back to Car List</a>
+
+                <div class="form-header">
+                    <p>Update Vehicle</p>
+                    <h1>Edit Car Details</h1>
+                </div>
+
+                <form id="editCarForm" class="car-form">
+                    <div class="form-group">
+                        <label for="carName">Car Name</label>
+                        <input type="text" id="carName" placeholder="e.g. Truck A" required minlength="2">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="capacity">Capacity (kg)</label>
+                        <input type="number" id="capacity" placeholder="e.g. 20000" required min="1000" max="50000">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="year">Year</label>
+                        <input type="number" id="year" placeholder="e.g. 2023" required min="1980" max="2025">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="number">Vehicle Number</label>
+                        <input type="text" id="number" placeholder="e.g. ABC123" required pattern="[A-Z0-9]{5,10}"
+                            title="5-10 uppercase letters and numbers">
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="submit" class="btn-primary">Save Changes</button>
+                        <button type="button" class="btn-secondary"
+                            onclick="window.location.href='index.html'">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const API_URL = 'http://127.0.0.1:5000/api/items';
+
+        const editId = localStorage.getItem("editId");
+        const form = document.getElementById("editCarForm");
+
+        if (!editId) {
+            alert("No car selected for editing!");
+            window.location.href = "index.html";
+        }
+
+
+        async function loadCarDetails() {
+            try {
+                const response = await fetch(`${API_URL}/${editId}`);
+                if (!response.ok) {
+                    throw new Error(`HTTP Error! Status: ${response.status}`);
+                }
+
+                const car = await response.json();
+
+                form.carName.value = car.car;
+                form.capacity.value = car.capacity;
+                form.year.value = car.year;
+                form.number.value = car.number;
+
+            } catch (error) {
+                console.error('Помилка завантаження даних для редагування:', error);
+                alert('Неможливо завантажити дані для редагування. Повернення до списку.');
+                window.location.href = "index.html";
+            }
+        }
+
+
+        form.addEventListener("submit", async e => {
+            e.preventDefault();
+
+            const updatedCar = {
+                car: form.carName.value,
+                capacity: +form.capacity.value,
+                year: +form.year.value,
+                number: form.number.value.toUpperCase()
+            };
+
+            try {
+                const response = await fetch(`${API_URL}/${editId}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(updatedCar),
+                });
+
+                if (response.ok) {
+                    alert("Зміни успішно збережено!");
+                    localStorage.removeItem("editId");
+                    window.location.href = "index.html";
+                } else {
+                    const errorData = await response.json();
+                    throw new Error(`Помилка сервера: ${response.status} - ${errorData.message || 'Невідома помилка'}`);
+                }
+            } catch (error) {
+                console.error('Помилка при оновленні автомобіля:', error);
+                alert(`Помилка! Зміни не збережено. Деталі: ${error.message}`);
+            }
+        });
+
+        loadCarDetails();
+    </script>
+
+</body>
+
+</html>
