@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trafico.</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Rubik:wght@300;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="head">
+            <header>
+                <div class="logo">
+                    <img src="./images/logo.svg" alt="logo">
+                </div>
+                <div class="burger">☰</div>
+                <div class="actions">
+                    <nav>
+                        <ul>
+                            <li><a href="#about">ABOUT</a></li>
+                            <li><a href="#howto">HOW TO</a></li>
+                            <li><a href="#faqs">FAQS</a></li>
+                        </ul>
+                    </nav>
+                    <button>CONTACT US</button>
+                </div>
+            </header>
+
+            <section class="head__section">
+                <h1>Your awesome<br>traffic permit<br>consultant.</h1>
+                <button>GET STARTED <img src="./images/arrow.svg" alt="→"></button>
+            </section>
+
+            <img src="./images/car.svg" alt="car" class="car">
+        </div>
+    </div>
+
+    <main>
+        <section class="about">
+            <div class="container">
+                <div id="about" class="about__content">
+                    <h3 class="default__heading">ABOUT US</h3>
+                    <p class="about__title">The occupational traffic permit is one of the most important things in the
+                        company when carrying out freight transport. In fact, it is a prerequisite for doing business
+                        traffic at all.</p>
+                    <p class="about__paragraph">"How do you do when you need to obtain
+                        a commercial traffic permit for freight transport to your business?"</p>
+                </div>
+                <div class="section__image">
+                    <img src="./images/boy.svg" alt="About Us" />
+                </div>
+            </div>
+        </section>
+
+        <section class="apply">
+            <div class="container">
+                <div class="section__image">
+                    <img src="./images/girl.svg" alt="How to Apply" />
+                </div>
+                <div id="howto" class="apply__content">
+                    <h3 class="default__heading">HOW TO APPLY</h3>
+                    <p class="apply__title">When applying for a traffic permit, there are certain requirements that you
+                        must meet that are included in the examination: requirements for professional knowledge, solid
+                        establishment, good reputation and financial resources. Important to remember is to confirm your
+                        application for a traffic permit by the company's company signer or CEO.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="clients">
+            <div class="container">
+                <div class="clients__headlines">
+                    <h3 class="default__heading">ABOUT US</h3>
+                    <h2>Our Awesome Clients</h2>
+                </div>
+            </div>
+
+            <div id="faqs" class="clients__list">
+                <div class="client__card">
+                    <p>Yes, you will need to have the land owner sign the permit application as the Permittee, and you
+                        sign the permit as the Applicant or Agent for the Permittee.</p>
+                    <div class="author"><img src="./images/Creator1.svg" alt="Isak Pettersson"></div>
+                </div>
+                <div class="client__card">
+                    <p>From most barricade or traffic control companies located in the phone book. They employ certified
+                        Traffic Control Supervisors (TCS) who can generate and certify the traffic control plan. </p>
+                    <div class="author"><img src="./images/Creator2.svg" alt="Simon Sandberg"></div>
+                </div>
+                <div class="client__card">
+                    <p>An A-Line, or access restriction deed is a property right that has been obtained by CDOT for the
+                        sole purpose of prohibiting direct</p>
+                    <div class="author"><img src="./images/Creator3.svg" alt="Isak Pettersson"></div>
+                </div>
+            </div>
+            <section class="car-list-section">
+                <h1 class="car-list-title">CAR LIST</h1>
+
+                <!-- Search -->
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Search by car name or number">
+                </div>
+
+                <!-- Buttons -->
+                <div class="buttons-container">
+                    <button id="addCarBtn">Add New Car</button>
+                    <button id="editSelectedBtn">Edit Selected</button>
+                    <button id="deleteSelectedBtn">Delete Selected</button>
+                </div>
+
+                <!-- Table -->
+                <table id="carTable">
+                    <thead>
+                        <tr>
+                            <th>Choice</th>
+                            <th>Brand</th>
+                            <th>Power (HP)</th>
+                            <th>Max Speed</th>
+                            <th>Number</th> 
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+
+                <div class="total-capacity">
+                    Total Capacity: <span id="totalCapacity">0</span> kg
+                </div>
+
+            </section>
+
+    </main>
+
+    <footer>
+        <div>
+            <p>Copyright @ 2019</p>
+            <img src="./images/logo.svg" alt="TRAFICO." class="footer__logo">
+            <div class="socials">
+                <a href="https://www.facebook.com/" target="_blank"><img src="./images/facebook.svg" alt="Facebook"></a>
+                <a href="https://twitter.com/" target="_blank"><img src="./images/twitter.svg" alt="Twitter"></a>
+                <a href="https://www.instagram.com/" target="_blank"><img src="./images/instagram.svg"
+                        alt="Instagram"></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./js/script.js"></script>
+    <script src="./js/script1.js"></script>
+</body>
+
+</html>

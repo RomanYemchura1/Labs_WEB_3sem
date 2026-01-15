@@ -1,0 +1,10 @@
+@import "./normalize.css";
+@import "./base.css";
+@import "./globals.css";
+@import "./header.css";
+@import "./sections.css";
+@import "./footer.css";
+@import "./animations.css";
+@import "./carlist.css";
+@import "./forms.css";
+

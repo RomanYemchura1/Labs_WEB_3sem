@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Car - Trafico</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Rubik:wght@300;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+
+<body>
+    <main>
+        <section class="form-section">
+            <div class="form-container">
+                <a href="index.html" class="back-link">Back to Car List</a>
+
+                <div class="form-header">
+                    <p>Add Vehicle</p>
+                    <h1>Add New Car</h1>
+                </div>
+
+                <form id="createCarForm" class="car-form">
+                    <div class="form-group">
+                        <label for="carName">Car Name</label>
+                        <input type="text" id="carName" placeholder="e.g. Truck A" required minlength="2">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="capacity">Capacity (kg)</label>
+                        <input type="number" id="capacity" placeholder="e.g. 20000" required min="1000" max="50000">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="year">Year</label>
+                        <input type="number" id="year" placeholder="e.g. 2023" required min="1980" max="2025">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="number">Vehicle Number</label>
+                        <input type="text" id="number" placeholder="e.g. ABC123" required pattern="[A-Z0-9]{5,10}"
+                            title="5-10 uppercase letters and numbers">
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="submit" class="btn-primary">Save Car</button>
+                        <button type="button" class="btn-secondary"
+                            onclick="window.location.href='index.html'">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const API_URL = 'http://127.0.0.1:5000/api/items';
+        const form = document.getElementById("createCarForm");
+
+        // === АСИНХРОННА ФУНКЦІЯ ДЛЯ СТВОРЕННЯ (POST) ===
+        async function createCar(carData) {
+            try {
+                // Виконання POST-запиту до бекенду
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    // Надсилаємо дані у форматі JSON
+                    body: JSON.stringify(carData),
+                });
+
+                if (response.ok) {
+                    // Успішне створення (сервер поверне 201 Created)
+                    alert("Автомобіль успішно додано!");
+                    // Перенаправлення на сторінку списку
+                    window.location.href = "index.html";
+                } else {
+                    // Обробка помилок сервера
+                    const errorData = await response.json();
+                    throw new Error(`Помилка сервера: ${response.status} - ${errorData.message || 'Невідома помилка'}`);
+                }
+            } catch (error) {
+                // Обробка помилок мережі або винятку
+                console.error('Помилка при створенні автомобіля:', error);
+                alert(`Помилка! Автомобіль не було додано. Перевірте, чи запущено сервер. Деталі: ${error.message}`);
+            }
+        }
+
+        // === ОБРОБНИК ВІДПРАВКИ ФОРМИ ===
+        form.addEventListener("submit", e => {
+            e.preventDefault();
+
+            // Збір даних з форми
+            const newCar = {
+                car: form.carName.value,
+                capacity: +form.capacity.value, // + конвертує у число
+                year: +form.year.value,         // + конвертує у число
+                number: form.number.value.toUpperCase()
+            };
+
+            // Виклик функції створення з POST-запитом
+            createCar(newCar);
+        });
+    </script>
+</body>
+
+</html>
