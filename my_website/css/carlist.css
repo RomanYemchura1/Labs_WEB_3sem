@@ -77,7 +77,6 @@ td:first-child {
     border: 2px solid #333;
     border-radius: 50%;
     display: inline-block;
-    transition: all 0.2s;
     cursor: pointer;
 }
 
